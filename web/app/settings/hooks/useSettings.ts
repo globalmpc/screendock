@@ -7,7 +7,7 @@ import { checkDriveStatus } from "@/lib/driveUpload";
 import { authApi, type DefaultVisibility } from "@/lib/api";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-const STORAGE_PREFERENCE_KEY = "openloom_storage_preference";
+const STORAGE_PREFERENCE_KEY = "screendock_storage_preference";
 
 export function useSettings() {
   const { user, refreshUser } = useAuth();

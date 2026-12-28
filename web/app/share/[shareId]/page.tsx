@@ -26,14 +26,14 @@ export async function generateMetadata({
     const byline = preview.durationSeconds
       ? `${formatDuration(preview.durationSeconds)} video`
       : "Video";
-    description = `${byline} · Watch on Open Loom — the free screen recorder with AI notes.`;
+    description = `${byline} · Watch on ScreenDock — the free screen recorder with AI notes.`;
   } else if (preview) {
     // Private, workspace-only, or password-protected: reveal nothing
-    title = "A video shared on Open Loom";
+    title = "A video shared on ScreenDock";
     description = "This video is only available to people with access.";
   } else {
     title = "Video not found";
-    description = "This Open Loom video may have been deleted or moved.";
+    description = "This ScreenDock video may have been deleted or moved.";
   }
 
   return {

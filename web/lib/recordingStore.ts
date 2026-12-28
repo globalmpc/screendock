@@ -39,10 +39,10 @@ let sessionFolderId: string | undefined;
 let pendingShareTab: Window | null = null;
 
 const PREPARING_TAB_HTML =
-  '<title>Open Loom</title><body style="font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#6b7280">Preparing your video…</body>';
+  '<title>ScreenDock</title><body style="font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#6b7280">Preparing your video…</body>';
 
 function hasExtensionBridge(): boolean {
-  return document.documentElement.dataset.openloomExtension === "1";
+  return document.documentElement.dataset.screendockExtension === "1";
 }
 
 function openBlankShareTab(): void {
@@ -140,7 +140,7 @@ export const useRecordingStore = create<RecordingStore>((set, get) => {
       let shareTabOpened = false;
       if (hasExtensionBridge()) {
         window.dispatchEvent(
-          new CustomEvent("openloom:share-ready", { detail: shareUrl }),
+          new CustomEvent("screendock:share-ready", { detail: shareUrl }),
         );
         pendingShareTab?.close();
         shareTabOpened = true;
@@ -296,7 +296,7 @@ export const useRecordingStore = create<RecordingStore>((set, get) => {
 if (typeof window !== "undefined") {
   useRecordingStore.subscribe((state) => {
     window.dispatchEvent(
-      new CustomEvent("openloom:state", {
+      new CustomEvent("screendock:state", {
         detail: {
           status: state.status,
           elapsed: state.elapsed,
@@ -306,7 +306,7 @@ if (typeof window !== "undefined") {
     );
   });
 
-  window.addEventListener("openloom:command", (event) => {
+  window.addEventListener("screendock:command", (event) => {
     const command = (event as CustomEvent<string>).detail;
     const store = useRecordingStore.getState();
     if (command === "pause-resume") store.pauseResume();

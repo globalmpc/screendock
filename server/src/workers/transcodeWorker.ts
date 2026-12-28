@@ -29,7 +29,7 @@ import {
   uploadToDrive,
   deleteFromDrive,
   shareWithCompanyOrWarn,
-  getOrCreateOpenLoomFolder,
+  getOrCreateScreenDockFolder,
   refreshTokensIfNeeded,
 } from "../services/driveService.js";
 import { addTranscriptionJob } from "../utils/queue.js";
@@ -69,7 +69,7 @@ async function processDriveTranscodeJob(
 ): Promise<void> {
   const { videoId, originalKey, userId } = job.data;
   const sourceFileId = originalKey.replace("gdrive:", "");
-  const tempDir = mkdtempSync(join(tmpdir(), `openloom-drive-${videoId}-`));
+  const tempDir = mkdtempSync(join(tmpdir(), `screendock-drive-${videoId}-`));
   const inputPath = join(tempDir, "input.webm");
   const outputPath = join(tempDir, "optimized.mp4");
   const spritePath = join(tempDir, "sprite.jpg");
@@ -114,7 +114,7 @@ async function processDriveTranscodeJob(
       "recording";
     const fileName = `${safeTitle}-${videoId.slice(0, 8)}.mp4`;
 
-    const folderId = await getOrCreateOpenLoomFolder(
+    const folderId = await getOrCreateScreenDockFolder(
       accessToken,
       refreshToken,
       owner.googleDriveFolder
@@ -232,7 +232,7 @@ async function processTranscodeJob(job: Job<TranscodeJobPayload>): Promise<void>
   if (originalKey.startsWith("gdrive:")) {
     return processDriveTranscodeJob(job);
   }
-  const tempDir = mkdtempSync(join(tmpdir(), `openloom-transcode-${videoId}-`));
+  const tempDir = mkdtempSync(join(tmpdir(), `screendock-transcode-${videoId}-`));
   const inputPath = join(tempDir, "input.webm");
   const hlsDir = join(tempDir, "hls");
   const thumbnailPath = join(tempDir, "thumbnail.jpg");

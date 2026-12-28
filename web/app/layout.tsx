@@ -120,7 +120,7 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
               </svg>
             </div>
             <span className="text-lg font-bold tracking-tight">
-              Open<span className="text-violet-600">Loom</span>
+              Screen<span className="text-violet-600">Dock</span>
             </span>
           </div>
         </div>

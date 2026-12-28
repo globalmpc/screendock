@@ -4,7 +4,7 @@
 
 import { isSafeReturnTo } from "./returnTo";
 
-const STORAGE_KEY = "openloom_post_login_redirect";
+const STORAGE_KEY = "screendock_post_login_redirect";
 // "/" forwards signed-in users to /home
 const DEFAULT_PATH = "/";
 // A remembered path older than this is ignored (an abandoned sign-in)

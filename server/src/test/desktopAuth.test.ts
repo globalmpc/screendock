@@ -38,7 +38,7 @@ process.env.GOOGLE_CLIENT_ID = "test-client-id";
 const app = await buildApp(desktopRoutes, videoRoutes, desktopProbe);
 after(() => app.close());
 
-const REDIRECT = "openloom://record-auth";
+const REDIRECT = "screendock://record-auth";
 const LOOPBACK = "http://127.0.0.1:53682/record-callback";
 const DESKTOP_STATE = "desktop-state-123";
 const VERIFIER = "v".repeat(40) + "-._~" + "0123456789";
@@ -238,7 +238,7 @@ function stubGoogle(opts: {
 
 function authorizeUrl(overrides: Record<string, string | undefined> = {}): string {
   const params: Record<string, string | undefined> = {
-    client_id: "openloom-desktop",
+    client_id: "screendock-desktop",
     redirect_uri: REDIRECT,
     state: DESKTOP_STATE,
     code_challenge: CHALLENGE,
@@ -280,7 +280,7 @@ function exchange(body: Record<string, unknown>) {
       grant_type: "authorization_code",
       code_verifier: VERIFIER,
       redirect_uri: REDIRECT,
-      client_id: "openloom-desktop",
+      client_id: "screendock-desktop",
       ...body,
     },
   });
@@ -343,7 +343,7 @@ test("DEP-5a happy path: Google consent → code → tokens → bearer", async (
   assert.ok(!String(auth.headers.location).includes(DESKTOP_STATE));
 
   const location = await signIn();
-  assert.match(location, /^openloom:\/\/record-auth\?code=[\w-]{43}&state=desktop-state-123$/);
+  assert.match(location, /^screendock:\/\/record-auth\?code=[\w-]{43}&state=desktop-state-123$/);
   const code = codeFrom(location);
 
   // Drive tokens saved encrypted (DEP-7); the code stored only as its hash,
@@ -414,7 +414,7 @@ test("DEP-5a: a redirect URI off the allowlist (or a wrong client_id) gets an HT
     { redirect_uri: "http://127.0.0.1:53682/record-callback?x=<script>" },
     { redirect_uri: "http://127.0.0.1:53682/other" },
     { redirect_uri: "https://evil.example/record-auth" },
-    { redirect_uri: "openloom://record-auth/extra" },
+    { redirect_uri: "screendock://record-auth/extra" },
     { client_id: "other" },
     { client_id: undefined },
   ];
@@ -722,7 +722,7 @@ function refresh(refreshToken: unknown, body: Record<string, unknown> = {}) {
   return app.inject({
     method: "POST",
     url: "/api/desktop/token",
-    payload: { grant_type: "refresh_token", refresh_token: refreshToken, client_id: "openloom-desktop", ...body },
+    payload: { grant_type: "refresh_token", refresh_token: refreshToken, client_id: "screendock-desktop", ...body },
   });
 }
 
@@ -730,7 +730,7 @@ function revoke(token: unknown, body: Record<string, unknown> = {}) {
   return app.inject({
     method: "POST",
     url: "/api/desktop/revoke",
-    payload: { token, token_type_hint: "refresh_token", client_id: "openloom-desktop", ...body },
+    payload: { token, token_type_hint: "refresh_token", client_id: "screendock-desktop", ...body },
   });
 }
 

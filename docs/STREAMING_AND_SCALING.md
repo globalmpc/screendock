@@ -1,4 +1,4 @@
-# Open Loom — Streaming Architecture & Scaling Plan
+# ScreenDock — Streaming Architecture & Scaling Plan
 
 > Status: living document. Last updated: July 2026.
 > Covers: how video streaming works today, capacity limits for 300+ users,
@@ -9,7 +9,7 @@
 
 ## 1. Current Streaming Architecture
 
-Open Loom supports two storage backends. **Google Drive is the primary**
+ScreenDock supports two storage backends. **Google Drive is the primary**
 (default for all recordings); **AWS S3 is optional** (user-selectable in
 Settings → Storage).
 
@@ -150,7 +150,7 @@ per viewer per seek.
 ### 4.3 Design summary
 
 - Location: `server/src/modules/drive/cache.service.ts`
-- Cache dir: configurable (`DRIVE_CACHE_DIR`), default `/var/cache/openloom`
+- Cache dir: configurable (`DRIVE_CACHE_DIR`), default `/var/cache/screendock`
 - Key: Drive fileId → `<cacheDir>/<fileId>.mp4`
 - Policy: cache on 2nd view within 7 days; LRU eviction at the size cap
 - Read path: fully-cached → serve Range from disk; not cached / partial →

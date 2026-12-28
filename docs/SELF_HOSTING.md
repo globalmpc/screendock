@@ -1,6 +1,6 @@
-# Self-hosting Open Loom
+# Self-hosting ScreenDock
 
-This guide takes you from nothing to a running Open Loom on your own server. The quickest path is Docker Compose,
+This guide takes you from nothing to a running ScreenDock on your own server. The quickest path is Docker Compose,
 which runs everything (database, Redis, API and web app) on one machine.
 
 1. [What you need](#1-what-you-need)
@@ -27,12 +27,12 @@ which runs everything (database, Redis, API and web app) on one machine.
 
 ## 2. Choose sign-in and storage
 
-Open Loom does not keep videos on its own disk (apart from a playback cache). Pick one of these setups:
+ScreenDock does not keep videos on its own disk (apart from a playback cache). Pick one of these setups:
 
 | | **Google Workspace** (recommended) | **Amazon S3** |
 | --- | --- | --- |
 | How people sign in | "Sign in with Google": your company's Google Workspace accounts, or any Google account if you do not limit the domain | Email and password; an admin creates each account (read the warning in [section 8](#8-add-your-team) first) |
-| Where videos go | Each person's own Google Drive, in an "Open Loom" folder | Your S3 bucket (optionally served through CloudFront) |
+| Where videos go | Each person's own Google Drive, in an "ScreenDock" folder | Your S3 bucket (optionally served through CloudFront) |
 | Video processing | Converted to a 720p MP4 | Converted to HLS streaming with thumbnails |
 | AI transcripts and summaries | Not yet available | Yes, if you add the AI keys |
 | What you set up | A Google Cloud OAuth client ([section 4](#4-set-up-google-sign-in-and-drive)) | An S3 bucket and access key ([section 5](#5-set-up-amazon-s3-storage)) |
@@ -84,7 +84,7 @@ Leave the addresses at their `localhost` defaults for now. Then start everything
 
 ```bash
 docker compose up -d --build
-docker compose logs -f server      # wait for "Open Loom server running"
+docker compose logs -f server      # wait for "ScreenDock server running"
 ```
 
 The server applies database migrations on every start. Create the first admin (once):
@@ -112,12 +112,12 @@ To stop: `docker compose down`. Your data stays in Docker volumes; `docker compo
 
 A company needs an admin of its Google Workspace for this. For personal use any Google account will do.
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/) and create a project, for example "Open Loom".
+1. Go to [Google Cloud Console](https://console.cloud.google.com/) and create a project, for example "ScreenDock".
 2. **APIs & Services → Library**: enable the **Google Drive API**.
 3. **APIs & Services → OAuth consent screen**: choose **Internal** (only your Workspace users can use it, and
    Google does not need to review the app). Without Google Workspace only **External** is offered: choose it,
    keep the app in **Testing** and add yourself (and anyone else who should sign in) under **Test users**. Fill in the app name and support email. Add these scopes:
-   `openid`, `email`, `profile` and `.../auth/drive.file` (Open Loom can only see files it created).
+   `openid`, `email`, `profile` and `.../auth/drive.file` (ScreenDock can only see files it created).
 4. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
    - Application type: **Web application**.
    - Authorized redirect URI, using your API address (`SERVER_URL`):
@@ -135,9 +135,9 @@ A company needs an admin of its Google Workspace for this. For personal use any 
 7. In the web app, **Sign in with Google**, then **Settings → Google Drive → Connect**. Each person connects their
    own Drive once.
 
-Recordings are saved in an "Open Loom" folder in the person's Drive (change the name with
+Recordings are saved in an "ScreenDock" folder in the person's Drive (change the name with
 `GOOGLE_DRIVE_FOLDER_NAME`). Files are shared with your company domain only, and are hidden from Drive search. Without a company domain they
-are not shared in Drive at all: they stay private to their owner, and Open Loom plays them for the viewers you
+are not shared in Drive at all: they stay private to their owner, and ScreenDock plays them for the viewers you
 allow.
 
 ## 5. Set up Amazon S3 storage
@@ -263,10 +263,10 @@ Database migrations run automatically when the API starts. Read the release note
 1. **The database**, daily:
 
    ```bash
-   docker compose exec -T postgres pg_dump -U openloom openloom | gzip > openloom-$(date +%F).sql.gz
+   docker compose exec -T postgres pg_dump -U screendock screendock | gzip > screendock-$(date +%F).sql.gz
    ```
 
-   Restore into an empty database with `gunzip -c file.sql.gz | docker compose exec -T postgres psql -U openloom openloom`.
+   Restore into an empty database with `gunzip -c file.sql.gz | docker compose exec -T postgres psql -U screendock screendock`.
 2. **Your `.env` file**, somewhere safe and private. Without the same `GOOGLE_TOKEN_KEY`, stored Google tokens
    cannot be read and everyone has to reconnect Drive.
 3. **The videos**: in S3, turn on bucket versioning or replication. Google Drive videos live in each person's Drive

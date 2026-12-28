@@ -20,7 +20,7 @@ export function LoginBranding() {
             <Video className="h-6 w-6 text-white" />
           </div>
           <span className="text-2xl font-bold text-white tracking-tight">
-            Open Loom
+            ScreenDock
           </span>
         </div>
         <h1 className="text-4xl font-bold text-white leading-tight max-w-md">

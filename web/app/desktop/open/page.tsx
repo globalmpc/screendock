@@ -10,7 +10,7 @@ type Failure = "expired" | "company" | "retry";
 const FAILURE_MESSAGES: Record<Failure, string> = {
   expired:
     "This link expired or was already used. Click Open video in the desktop app again.",
-  company: "Open Loom needs your company account. Sign in with it instead.",
+  company: "ScreenDock needs your company account. Sign in with it instead.",
   retry: "We couldn't open your video. Click Open video in the desktop app to try again.",
 };
 

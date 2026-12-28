@@ -1,6 +1,6 @@
 # Security
 
-Open Loom is self-hosted: your videos, accounts and keys stay on servers and storage you control.
+ScreenDock is self-hosted: your videos, accounts and keys stay on servers and storage you control.
 
 ## What it stores, and where
 
@@ -81,11 +81,11 @@ OpenAI and transcripts to Anthropic only when those keys are set.
 ## Known dependency issues
 
 - The web app is on Next.js 14, which has known holes that are fixed only in newer major versions. The worst are
-  in the image optimizer, which Open Loom does not use and turns off (`/_next/image` answers 404). Moving to a
+  in the image optimizer, which ScreenDock does not use and turns off (`/_next/image` answers 404). Moving to a
   current Next.js (and React 19) is planned.
 - `zod` 3 has a memory-use issue with very large lists; request bodies are capped at 10 MB, which bounds it.
   Moving to `zod` 4 is planned.
-- `bullmq` 5 brings an old `cron-parser`; Open Loom schedules no cron jobs from user input.
+- `bullmq` 5 brings an old `cron-parser`; ScreenDock schedules no cron jobs from user input.
 
 ## Reporting a vulnerability
 

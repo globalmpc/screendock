@@ -3,11 +3,11 @@ import { formatDuration } from "@/lib/utils";
 import { fetchSharePreview } from "./sharePreview";
 
 // Preview image for shared video links (Slack, KakaoTalk, …): the video's
-// thumbnail with a play button, the Open Loom badge, and the duration.
+// thumbnail with a play button, the ScreenDock badge, and the duration.
 // Non-public videos get a branded "sign in to watch" card that reveals
 // nothing. The title isn't drawn here — chat apps already show og:title as
 // text, and the image renderer has no Hangul font for Korean titles.
-export const alt = "Video shared on Open Loom";
+export const alt = "Video shared on ScreenDock";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -158,7 +158,7 @@ export async function renderSharePreviewImage(shareId: string) {
               <PlayIcon size={24} color="#ffffff" />
             </div>
             <div style={{ display: "flex", marginLeft: 14, fontSize: 30, color: "#171331", textShadow: "1px 0 0 #171331" }}>
-              Open<span style={{ color: "#7c3aed", textShadow: "1px 0 0 #7c3aed" }}>Loom</span>
+              Screen<span style={{ color: "#7c3aed", textShadow: "1px 0 0 #7c3aed" }}>Dock</span>
             </div>
           </div>
           {duration && (

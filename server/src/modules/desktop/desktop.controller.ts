@@ -118,9 +118,9 @@ function sendErrorPage(reply: FastifyReply) {
     .header("Content-Type", "text/html; charset=utf-8")
     .header("Cache-Control", "no-store")
     .send(
-      "<!doctype html><html><head><meta charset=\"utf-8\"><title>Open Loom</title></head>" +
+      "<!doctype html><html><head><meta charset=\"utf-8\"><title>ScreenDock</title></head>" +
         "<body><h1>Sign-in request not valid</h1>" +
-        "<p>Close this tab and start the sign-in again from the Open Loom app.</p></body></html>"
+        "<p>Close this tab and start the sign-in again from the ScreenDock app.</p></body></html>"
     );
 }
 

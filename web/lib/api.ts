@@ -270,7 +270,7 @@ async function fetchApi<T>(
   options: RequestInit = {},
 ): Promise<T> {
   const token =
-    typeof window !== "undefined" ? localStorage.getItem("openloom_token") : null;
+    typeof window !== "undefined" ? localStorage.getItem("screendock_token") : null;
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -307,7 +307,7 @@ async function fetchApi<T>(
       typeof window !== "undefined" &&
       !endpoint.startsWith("/api/auth/")
     ) {
-      localStorage.removeItem("openloom_token");
+      localStorage.removeItem("screendock_token");
     }
     throw new ApiError(
       response.status,

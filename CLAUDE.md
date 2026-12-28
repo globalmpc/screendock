@@ -1,9 +1,9 @@
-# Open Loom — open-source async video recording
+# ScreenDock — open-source async video recording
 
 ## Project Overview
 Open-source, self-hostable video recording and sharing platform. Record screen + webcam, upload, AI transcription/summaries, share via links, comments/reactions.
 
-Installing Open Loom for someone? Follow [AGENTS.md](AGENTS.md).
+Installing ScreenDock for someone? Follow [AGENTS.md](AGENTS.md).
 
 ## Tech Stack (STRICT)
 - **Backend:** Node.js + Fastify (TypeScript)

@@ -27,7 +27,7 @@ import { env } from "../config/env.js";
 // background, and the transcode worker pre-warms new videos.
 // Callers must have passed the stream access check first (DEP-4).
 
-const CACHE_DIR = env.MEDIA_CACHE_DIR || join(tmpdir(), "openloom-media-cache");
+const CACHE_DIR = env.MEDIA_CACHE_DIR || join(tmpdir(), "screendock-media-cache");
 const MAX_BYTES = env.MEDIA_CACHE_MAX_MB * 1024 * 1024;
 // One file may use at most a quarter of the cache, so a single huge upload
 // can't flush everything else out

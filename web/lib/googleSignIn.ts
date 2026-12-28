@@ -8,7 +8,7 @@ import { isSafeReturnTo } from "@/lib/returnTo";
 // for the session by POST together with the verifier. A link carrying someone
 // else's code is useless without the secret that never left their browser.
 
-const VERIFIER_KEY = "openloom.signin.verifier";
+const VERIFIER_KEY = "screendock.signin.verifier";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 export const SIGN_IN_FAILED_MESSAGE =

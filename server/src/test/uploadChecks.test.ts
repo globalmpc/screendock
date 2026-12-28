@@ -109,7 +109,7 @@ function post(url: string, headers: Record<string, string>, payload?: unknown) {
 }
 
 function multipartBody(file: Buffer, filename: string, contentType: string) {
-  const boundary = "----openloomtest";
+  const boundary = "----screendocktest";
   const body = Buffer.concat([
     Buffer.from(
       `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${filename}"\r\n` +

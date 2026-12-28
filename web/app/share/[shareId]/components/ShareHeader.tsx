@@ -20,13 +20,13 @@ export function ShareHeader() {
         <Link
           href="/"
           className="flex items-center gap-2 transition-opacity hover:opacity-80"
-          aria-label="Go to Open Loom home"
+          aria-label="Go to ScreenDock home"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-500">
             <Video className="h-4 w-4 text-white" />
           </div>
           <span className="text-lg font-bold tracking-tight">
-            Open<span className="text-violet-600">Loom</span>
+            Screen<span className="text-violet-600">Dock</span>
           </span>
         </Link>
         <div className="flex items-center gap-2">

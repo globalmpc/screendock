@@ -210,7 +210,7 @@ async function start() {
     });
 
     fastify.log.info(
-      `Open Loom server running on http://0.0.0.0:${env.SERVER_PORT}`
+      `ScreenDock server running on http://0.0.0.0:${env.SERVER_PORT}`
     );
     if (isSignInOpen(env.COMPANY_EMAIL_DOMAINS)) {
       fastify.log.warn(

@@ -58,7 +58,7 @@ export async function isUserDisabled(userId: string): Promise<boolean> {
 
 export const PASSWORD_CHANGE_REQUIRED = "PASSWORD_CHANGE_REQUIRED";
 export const PASSWORD_CHANGE_REQUIRED_MESSAGE =
-  "Change your one-time password before using Open Loom.";
+  "Change your one-time password before using ScreenDock.";
 
 // A member invited with a one-time password can do nothing until they have
 // chosen their own. A cached "yes" is checked again in the database, so the

@@ -165,7 +165,7 @@ export function useSharedVideo(shareId: string) {
     video,
     isLoading,
     isOwner,
-    // Signed-out viewers see "try Open Loom" prompts; existing users don't
+    // Signed-out viewers see "try ScreenDock" prompts; existing users don't
     isGuest: !user,
     uploadState,
     isPasswordRequired,

@@ -88,7 +88,7 @@ export function MobileNav() {
               <Video className="h-4 w-4 text-white" />
             </div>
             <span className="text-lg font-bold tracking-tight text-white">
-              Open<span className="text-violet-300">Loom</span>
+              Screen<span className="text-violet-300">Dock</span>
             </span>
           </Link>
           <button

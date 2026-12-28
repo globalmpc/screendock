@@ -1,4 +1,4 @@
-# Open Loom
+# ScreenDock
 
 Open-source screen and webcam recorder. Record, upload and share videos with a link. Includes AI transcripts and
 summaries, comments and reactions. Self-hosted and privacy-first.
@@ -6,12 +6,12 @@ summaries, comments and reactions. Self-hosted and privacy-first.
 Maintained by [Global MPC](https://globalmpc.tech). MIT licensed.
 
 <p align="center">
-  <a href="https://youtu.be/I3caXua0PyU">
-    <img src="docs/images/showcase-video.jpg" alt="Watch the 1-minute Open Loom tour on YouTube" width="820">
+  <a href="https://youtu.be/fW5Li6y8RcI">
+    <img src="docs/images/showcase-video.jpg" alt="Watch the 1-minute ScreenDock tour on YouTube" width="820">
   </a>
 </p>
 <p align="center">
-  <a href="https://youtu.be/I3caXua0PyU"><b>▶ Watch the 1-minute tour on YouTube</b></a>
+  <a href="https://youtu.be/fW5Li6y8RcI"><b>▶ Watch the 1-minute tour on YouTube</b></a>
 </p>
 
 ## What it does
@@ -57,7 +57,7 @@ Then open http://localhost:3000. The full guide, including Google sign-in, stora
 If you use an AI coding assistant that can run commands on your machine (Claude Code, Codex, Cursor and similar),
 give it this repository and say:
 
-> Install Open Loom for me. Follow AGENTS.md.
+> Install ScreenDock for me. Follow AGENTS.md.
 
 It checks Docker, creates your settings file with fresh secrets, starts the app and creates the first admin. A
 few steps stay with you, because they need your own accounts: creating the Google sign-in keys (or the S3

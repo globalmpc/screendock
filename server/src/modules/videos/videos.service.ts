@@ -28,7 +28,7 @@ import { forgetVideoDriveFiles, getDriveCredentials } from "../drive/drive.servi
 import { s3Configured } from "../../config/aws.js";
 import { newVideoVisibility } from "../../lib/defaultVisibility.js";
 import {
-  getOrCreateOpenLoomFolder,
+  getOrCreateScreenDockFolder,
   shareWithCompanyOrWarn,
   uploadToDrive,
 } from "../../services/driveService.js";
@@ -378,7 +378,7 @@ async function saveThumbnailToDrive(
   const credentials = await getDriveCredentials(video.userId);
   if (!credentials) return null;
 
-  const folderId = await getOrCreateOpenLoomFolder(
+  const folderId = await getOrCreateScreenDockFolder(
     credentials.accessToken,
     credentials.refreshToken,
     credentials.driveFolderId

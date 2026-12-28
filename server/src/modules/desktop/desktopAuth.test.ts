@@ -20,14 +20,14 @@ const NOW = 1_800_000_000_000;
 const VERIFIER = "a".repeat(43) + "-._~" + "Z9".repeat(10);
 const CHALLENGE = createHash("sha256").update(VERIFIER).digest("base64url");
 const REQUEST = {
-  redirectUri: "openloom://record-auth",
+  redirectUri: "screendock://record-auth",
   state: "desktop-state-123",
   codeChallenge: CHALLENGE,
 };
 
 test("desktopAuth: allowlisted redirect URIs", () => {
   for (const uri of [
-    "openloom://record-auth",
+    "screendock://record-auth",
     "http://127.0.0.1:1/record-callback",
     "http://127.0.0.1:53682/record-callback",
     "http://127.0.0.1:65535/record-callback",
@@ -37,8 +37,8 @@ test("desktopAuth: allowlisted redirect URIs", () => {
 });
 
 test("desktopAuth: DESKTOP_REDIRECT_URIS parsing", () => {
-  assert.deepEqual([...parseRedirectUris(undefined)], ["openloom://record-auth"]);
-  assert.deepEqual([...parseRedirectUris("  ")], ["openloom://record-auth"]);
+  assert.deepEqual([...parseRedirectUris(undefined)], ["screendock://record-auth"]);
+  assert.deepEqual([...parseRedirectUris("  ")], ["screendock://record-auth"]);
   assert.deepEqual(
     [...parseRedirectUris(" myapp://record-auth , ,myapp-dev://record-auth ")],
     ["myapp://record-auth", "myapp-dev://record-auth"]
@@ -49,13 +49,13 @@ test("desktopAuth: everything else is refused", () => {
   for (const uri of [
     undefined,
     "",
-    ["openloom://record-auth"],
-    "openloom://record-auth/",
-    "openloom://record-auth?x=1",
-    "openloom://record-auth#f",
-    "OPENLOOM://record-auth",
-    "openloom-prod://record-auth",
-    "openloom://other",
+    ["screendock://record-auth"],
+    "screendock://record-auth/",
+    "screendock://record-auth?x=1",
+    "screendock://record-auth#f",
+    "SCREENDOCK://record-auth",
+    "screendock-prod://record-auth",
+    "screendock://other",
     "http://localhost:5000/record-callback",
     "https://127.0.0.1:5000/record-callback",
     "http://127.0.0.1/record-callback",
@@ -125,7 +125,7 @@ test("desktopAuth: expired, tampered, foreign or malformed states are refused", 
 
   const [head, , sig] = state.split(".");
   const forged = Buffer.from(
-    JSON.stringify({ ...REQUEST, redirectUri: "openloom-dev://record-auth", exp: NOW + 60_000 })
+    JSON.stringify({ ...REQUEST, redirectUri: "screendock-dev://record-auth", exp: NOW + 60_000 })
   ).toString("base64url");
   assert.equal(decodeAuthorizeState(`${head}.${forged}.${sig}`, NOW), null);
 
