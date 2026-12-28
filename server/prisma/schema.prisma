@@ -1,0 +1,291 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String      @id @default(uuid())
+  email       String      @unique
+  name        String
+  password    String?
+  // Set for invited members (one-time password): the web app makes them
+  // choose their own before anything else
+  mustChangePassword Boolean @default(false)
+  // Created on the sign-up page: the email was typed, never proven. The
+  // first Google sign-in with that email proves it and takes the account
+  // over (password dropped, sessions ended)
+  selfRegistered Boolean @default(false)
+  // Who can watch this person's new videos, chosen in Settings. Each video
+  // can still be changed in Share. Never PASSWORD (see lib/defaultVisibility.ts)
+  defaultVisibility Visibility @default(ANYONE_WITH_LINK)
+  avatar      String?
+  role        Role        @default(MEMBER)
+  workspaceId String?
+  workspace   Workspace?  @relation(fields: [workspaceId], references: [id])
+  videos      Video[]
+  activityLogs ActivityLog[]
+  folders     Folder[]
+  comments    Comment[]
+  reactions   Reaction[]
+  videoViews  VideoView[]
+  desktopAuthCodes     DesktopAuthCode[]
+  desktopOpenCodes     DesktopOpenCode[]
+  desktopRefreshTokens DesktopRefreshToken[]
+  googleAccessToken  String?
+  googleRefreshToken String?
+  googleDriveFolder  String?   // Drive folder ID for Open Loom videos
+  // Leaver revocation (DEP-8): set by `npm run user:disable`; every
+  // auth path refuses the user while it is set
+  disabledAt  DateTime?
+  // Web sessions issued before this second are refused (password change,
+  // "sign out of other devices"); desktop sign-ins are revoked at the same time
+  sessionsRevokedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+model Workspace {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  logo      String?
+  members   User[]
+  folders   Folder[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Folder {
+  id          String    @id @default(uuid())
+  name        String
+  parentId    String?
+  parent      Folder?   @relation("FolderTree", fields: [parentId], references: [id])
+  children    Folder[]  @relation("FolderTree")
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  videos      Video[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Video {
+  id             String         @id @default(uuid())
+  title          String
+  description    String?
+  userId         String
+  user           User           @relation(fields: [userId], references: [id])
+  folderId       String?
+  folder         Folder?        @relation(fields: [folderId], references: [id])
+  originalKey    String
+  processedKey   String?
+  thumbnailKey   String?
+  duration       Int?
+  fileSize       BigInt?
+  resolution     String?
+  mimeType       String         @default("video/webm")
+  status         VideoStatus    @default(UPLOADING)
+  uploadProgress Int            @default(0)
+  transcription  Transcription?
+  summary        String?
+  chapters       Json?
+  keyPoints      Json?
+  previewSprite  Json?
+  shareId        String         @unique @default(uuid())
+  visibility     Visibility     @default(WORKSPACE)
+  password       String?
+  // Desktop create (DEP-9): the key lives and dies with its row (DEP-14)
+  idempotencyKey      String?
+  idempotencyBodyHash String?
+  comments       Comment[]
+  reactions      Reaction[]
+  views          VideoView[]
+  desktopOpenCodes DesktopOpenCode[]
+  viewCount      Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([folderId])
+  @@index([shareId])
+  @@index([status])
+}
+
+enum VideoStatus {
+  UPLOADING
+  PROCESSING
+  TRANSCRIBING
+  SUMMARIZING
+  READY
+  FAILED
+}
+
+enum Visibility {
+  PRIVATE
+  WORKSPACE
+  ANYONE_WITH_LINK
+  PASSWORD
+}
+
+model Transcription {
+  id        String   @id @default(uuid())
+  videoId   String   @unique
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  fullText  String
+  segments  Json
+  language  String   @default("en")
+  createdAt DateTime @default(now())
+}
+
+model Comment {
+  id        String    @id @default(uuid())
+  videoId   String
+  video     Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  text      String
+  timestamp Float?
+  parentId  String?
+  parent    Comment?  @relation("CommentReplies", fields: [parentId], references: [id])
+  replies   Comment[] @relation("CommentReplies")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([videoId, timestamp])
+}
+
+model Reaction {
+  id        String   @id @default(uuid())
+  videoId   String
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  emoji     String
+  timestamp Float
+  createdAt DateTime @default(now())
+
+  @@unique([videoId, userId, timestamp, emoji])
+  @@index([videoId, timestamp])
+}
+
+model VideoView {
+  id             String   @id @default(uuid())
+  videoId        String
+  video          Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id])
+  watchedSeconds Int      @default(0)
+  completionRate Float    @default(0)
+  ipAddress      String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([videoId, createdAt])
+  @@index([userId])
+}
+
+enum ViewerKind {
+  COMPANY
+  NON_COMPANY
+  ANONYMOUS
+}
+
+enum AccessLogPath {
+  SHARE
+  OWNER
+  HLS
+}
+
+// the desktop app DEP-11 (SM-5): one row per access decision that hands out playable
+// URLs. Append-only; videoId has no FK so rows survive a video delete.
+model ViewerAccessLog {
+  id          String        @id @default(uuid())
+  videoId     String
+  visibility  Visibility
+  viewerKind  ViewerKind
+  userId      String?
+  emailDomain String?
+  path        AccessLogPath
+  outcome     String
+  createdAt   DateTime      @default(now())
+
+  @@index([videoId, createdAt])
+  @@index([visibility, outcome, viewerKind, createdAt])
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  targetId  String?
+  metadata  Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action])
+  @@index([createdAt])
+}
+
+// Desktop sign-in (DEP-5): single-use authorization codes, stored only
+// as SHA-256 and bound to the PKCE challenge and exact redirect URI
+model DesktopAuthCode {
+  id            String    @id @default(uuid())
+  codeHash      String    @unique
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeChallenge String
+  redirectUri   String
+  driveGranted  Boolean
+  familyId      String?
+  expiresAt     DateTime
+  usedAt        DateTime?
+  createdAt     DateTime  @default(now())
+}
+
+// Desktop refresh tokens (SHA-256 only); one family per sign-in, revoked as a whole
+model DesktopRefreshToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  familyId  String
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  // Set once, by the single refresh that rotated this token (DEP-5b)
+  rotatedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([familyId])
+}
+
+// Desktop "Open video" (DEP-6): single-use, 60 s codes that trade for a
+// browser session; stored only as SHA-256 and bound to one video
+model DesktopOpenCode {
+  id        String    @id @default(uuid())
+  codeHash  String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videoId   String
+  video     Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  // The desktop family that minted it (DEP-8): the code dies with the family
+  familyId  String?
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}

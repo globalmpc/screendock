@@ -1,0 +1,434 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 243 75% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 243 75% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 243 75% 12%;
+    --primary: 263 70% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 20% 96%;
+    --secondary-foreground: 243 75% 12%;
+    --muted: 240 12% 95%;
+    --muted-foreground: 240 5% 46%;
+    --accent: 245 58% 96%;
+    --accent-foreground: 243 75% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 12% 92%;
+    --input: 240 12% 92%;
+    --ring: 263 70% 58%;
+    --radius: 0.75rem;
+    --sidebar-bg: 243 47% 20%;
+    --sidebar-fg: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 243 47% 7%;
+    --foreground: 240 20% 96%;
+    --card: 243 47% 10%;
+    --card-foreground: 240 20% 96%;
+    --popover: 243 47% 10%;
+    --popover-foreground: 240 20% 96%;
+    --primary: 263 70% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 243 30% 16%;
+    --secondary-foreground: 240 20% 96%;
+    --muted: 243 30% 16%;
+    --muted-foreground: 240 10% 62%;
+    --accent: 243 30% 16%;
+    --accent-foreground: 240 20% 96%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 243 30% 18%;
+    --input: 243 30% 18%;
+    --ring: 263 70% 58%;
+    --sidebar-bg: 243 47% 10%;
+    --sidebar-fg: 240 20% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #6366F1 100%);
+  }
+
+  .gradient-hero-subtle {
+    background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 40%, #4F46E5 100%);
+  }
+
+  .gradient-sidebar {
+    background: linear-gradient(180deg, #1E1B4B 0%, #1a1744 50%, #171440 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .shadow-soft {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  }
+
+  .shadow-soft-md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  }
+
+  .shadow-soft-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-purple {
+    box-shadow: 0 4px 14px 0 rgba(124, 58, 237, 0.2);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Marketing / landing page animations ---- */
+@layer utilities {
+  .animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float 9s ease-in-out infinite;
+  }
+  .animate-blob {
+    animation: blob 14s ease-in-out infinite;
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(24px, -32px) scale(1.08); }
+  66% { transform: translate(-20px, 18px) scale(0.94); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* How-it-works step icon micro-animations */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(5deg); }
+}
+
+@keyframes fly {
+  0% { transform: translate(0, 0); opacity: 1; }
+  45% { transform: translate(14px, -14px); opacity: 0; }
+  46% { transform: translate(-14px, 14px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@layer utilities {
+  .animate-wiggle {
+    animation: wiggle 1.1s ease-in-out infinite;
+  }
+  .animate-fly {
+    animation: fly 1.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wiggle,
+  .animate-fly {
+    animation: none !important;
+  }
+}
+
+/* ---- Attention-grabbing primary CTA: scale up/down + colour highlight ----
+   The button brightens as it grows, then settles back. On hover the pulse
+   stops and the button stays in its highlighted state for a stable click. */
+.cta-pulse {
+  animation: ctaPulse 2s ease-in-out infinite;
+}
+.cta-pulse:hover {
+  animation: none;
+  transform: scale(1.06);
+  background-color: #8b5cf6;
+  box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.55);
+}
+
+@keyframes ctaPulse {
+  0%, 100% {
+    transform: scale(1);
+    background-color: #7c3aed; /* violet-600 */
+    box-shadow: 0 4px 14px -4px rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    transform: scale(1.06);
+    background-color: #8b5cf6; /* violet-500 — brighter highlight */
+    box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-pulse {
+    animation: none !important;
+  }
+}
+
+/* ---- Newsletter popup ----
+   Desktop: centred card rises in. Mobile: bottom sheet slides up. */
+@layer utilities {
+  .animate-popup-in {
+    animation: popupIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-sheet-up {
+    animation: sheetUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-check-pop {
+    animation: checkPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes popupIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-popup-in,
+  .animate-sheet-up,
+  .animate-check-pop {
+    animation: none !important;
+  }
+}
+
+/* ---- Newsletter launcher (floating bottom-left button) ----
+   A ring radiates out like a sonar pulse; the mail icon nudges, then rests. */
+@layer utilities {
+  .animate-launcher-ring {
+    animation: launcherRing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .animate-mail-nudge {
+    animation: mailNudge 4s ease-in-out infinite;
+    transform-origin: 50% 70%;
+  }
+}
+
+@keyframes launcherRing {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes mailNudge {
+  0%, 70%, 100% { transform: rotate(0deg) translateY(0); }
+  75% { transform: rotate(-12deg) translateY(-2px); }
+  80% { transform: rotate(10deg) translateY(-2px); }
+  85% { transform: rotate(-6deg) translateY(-1px); }
+  90% { transform: rotate(0deg) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-launcher-ring,
+  .animate-mail-nudge {
+    animation: none !important;
+  }
+  .animate-launcher-ring {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float,
+  .animate-float-slow,
+  .animate-blob,
+  .animate-marquee {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ============================================================
+   Marketing landing — premium LIGHT theme, matched to the
+   dashboard's violet brand. Standout via composition + type.
+   ============================================================ */
+.mkt {
+  --bg: #ffffff;
+  --bg-soft: #faf9ff;      /* subtle violet-tinted off-white */
+  --panel: #130f2e;        /* deep indigo for inverted panels */
+  --line: #ece9f5;         /* hairline border */
+  --fg: #171331;           /* near-black indigo (dashboard foreground) */
+  --fg-dim: #6b6880;       /* muted text */
+  --brand: #7c3aed;        /* violet-600 (dashboard primary) */
+  --brand-deep: #6d28d9;   /* violet-700 */
+  --brand-2: #6366f1;      /* indigo-500 */
+  --brand-soft: #f5f3ff;   /* violet-50 surface */
+  --rec: #ef4444;
+  /* body font inherits the dashboard's Inter from <body> */
+  background: var(--bg);
+  color: var(--fg);
+}
+.mkt .font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.mkt .font-mono-ui {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Korean landing (/ko): Hangul-capable font, line breaks only between words
+   (keep-all), and gentler letter-spacing than the tight English display type */
+.mkt:lang(ko) {
+  font-family: var(--font-ko), ui-sans-serif, system-ui, sans-serif;
+  word-break: keep-all;
+}
+.mkt:lang(ko) .font-display {
+  font-family: var(--font-display), var(--font-ko), ui-sans-serif, sans-serif;
+  letter-spacing: -0.01em;
+}
+.mkt:lang(ko) .font-mono-ui {
+  font-family: var(--font-mono), var(--font-ko), ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+/* Violet-tinted grid used behind the hero */
+.mkt-grid {
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Soft dotted texture for inverted/dark panels */
+.mkt-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Brand glow behind key elements */
+.glow-brand {
+  box-shadow: 0 20px 60px -18px rgba(124, 58, 237, 0.55);
+}
+
+/* Big outlined display text (hero ghost wordmark) */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(124, 58, 237, 0.12);
+  color: transparent;
+}
+
+.text-brand-gradient {
+  background: linear-gradient(115deg, #7c3aed 0%, #6366f1 55%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus ring style */
+*:focus-visible {
+  outline: 2px solid hsl(263 70% 58%);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

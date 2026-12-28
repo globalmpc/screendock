@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+tmp/
+temp/
+
+# Test coverage
+coverage/
+
+# Turbo
+.turbo/
+
+# Prisma
+server/prisma/*.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.tsbuildinfo
