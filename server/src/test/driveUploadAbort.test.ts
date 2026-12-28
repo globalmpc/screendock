@@ -80,7 +80,7 @@ test("closing the connection mid-upload ends the Drive request and crashes nothi
       }),
   });
 
-  const boundary = "----openloomtest";
+  const boundary = "----screendocktest";
   const socket = net.connect(port, "127.0.0.1");
   socket.on("error", () => undefined);
   socket.write(

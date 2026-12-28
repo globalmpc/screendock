@@ -24,7 +24,7 @@ async function processTranscriptionJob(
 ): Promise<void> {
   const { videoId, audioKey, userId } = job.data;
   const tempDir = mkdtempSync(
-    join(tmpdir(), `openloom-transcription-${videoId}-`)
+    join(tmpdir(), `screendock-transcription-${videoId}-`)
   );
   const audioPath = join(tempDir, "audio.mp3");
 

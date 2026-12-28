@@ -6,12 +6,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 // Each test process gets its own empty media cache, removed on exit
-const mediaCacheDir = mkdtempSync(join(tmpdir(), "openloom-test-cache-"));
+const mediaCacheDir = mkdtempSync(join(tmpdir(), "screendock-test-cache-"));
 process.on("exit", () => rmSync(mediaCacheDir, { recursive: true, force: true }));
 
 Object.assign(process.env, {
   NODE_ENV: "test",
-  DATABASE_URL: "postgresql://test:test@127.0.0.1:1/openloom_test",
+  DATABASE_URL: "postgresql://test:test@127.0.0.1:1/screendock_test",
   JWT_SECRET: "test-secret-that-is-at-least-32-characters",
   // Fixed so stored test tokens decrypt across files (32 bytes, base64)
   GOOGLE_TOKEN_KEY: "b3Blbmxvb20tdGVzdC1nb29nbGUtdG9rZW4ta2V5ISE=",

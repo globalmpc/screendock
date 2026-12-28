@@ -1,24 +1,24 @@
-# Open Loom on one machine: PostgreSQL, Redis, the API and the web app.
+# ScreenDock on one machine: PostgreSQL, Redis, the API and the web app.
 #
 #   cp .env.example .env      # then fill it in
 #   docker compose up -d --build
 #   docker compose exec server npm run prisma:seed   # first admin, once
 #
 # See docs/SELF_HOSTING.md for the full guide.
-name: openloom
+name: screendock
 
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: openloom
+      POSTGRES_USER: screendock
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: openloom
+      POSTGRES_DB: screendock
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U openloom -d openloom"]
+      test: ["CMD-SHELL", "pg_isready -U screendock -d screendock"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -41,17 +41,17 @@ services:
     env_file: .env
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://openloom:${POSTGRES_PASSWORD}@postgres:5432/openloom
+      DATABASE_URL: postgresql://screendock:${POSTGRES_PASSWORD}@postgres:5432/screendock
       REDIS_URL: redis://redis:6379
       SERVER_PORT: "4000"
-      MEDIA_CACHE_DIR: /var/cache/openloom
+      MEDIA_CACHE_DIR: /var/cache/screendock
       # 0 = nothing in front of the API; 1 = one reverse proxy. Wrong either
       # way weakens the login limits, so it is never left to a built-in guess
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
     ports:
       - "${API_PORT:-4000}:4000"
     volumes:
-      - media-cache:/var/cache/openloom
+      - media-cache:/var/cache/screendock
     depends_on:
       postgres:
         condition: service_healthy

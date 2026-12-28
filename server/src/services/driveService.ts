@@ -4,7 +4,7 @@ import { driveFolderName, escapeDriveQuery } from "../config/envGuard.js";
 import { env } from "../config/env.js";
 
 /**
- * Google Drive upload service for Open Loom.
+ * Google Drive upload service for ScreenDock.
  * Provides functions to upload videos, create folders, and manage permissions.
  */
 
@@ -163,10 +163,10 @@ export async function findFolder(
 }
 
 /**
- * Get or create the recordings folder ("Open Loom" unless
+ * Get or create the recordings folder ("ScreenDock" unless
  * GOOGLE_DRIVE_FOLDER_NAME overrides it) in the user's Drive.
  */
-export async function getOrCreateOpenLoomFolder(
+export async function getOrCreateScreenDockFolder(
   accessToken: string,
   refreshToken: string | null,
   existingFolderId?: string | null

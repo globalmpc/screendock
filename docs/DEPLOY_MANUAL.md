@@ -1,4 +1,4 @@
-# Open Loom — Manual Deployment (Nginx + PM2, web on Vercel)
+# ScreenDock — Manual Deployment (Nginx + PM2, web on Vercel)
 
 > Most people should use Docker Compose: see [SELF_HOSTING.md](SELF_HOSTING.md), which also explains Google
 > sign-in, storage choices, AI keys, backups and updates. This guide is the manual alternative: the API, PostgreSQL
@@ -44,14 +44,14 @@ After the code fixes applied, **deployment is fully ENV-driven**. No code change
 
 | Variable                   | Production Value                                             |
 |----------------------------|--------------------------------------------------------------|
-| `DATABASE_URL`             | `postgresql://openloom:YOUR_SECURE_PASSWORD@localhost:5432/openloom` |
+| `DATABASE_URL`             | `postgresql://screendock:YOUR_SECURE_PASSWORD@localhost:5432/screendock` |
 | `REDIS_URL`                | `redis://localhost:6379`                                     |
 | `SERVER_PORT`              | `4000`                                                       |
 | `SERVER_URL`               | `https://api.yourdomain.com`                                 |
 | `CLIENT_URL`               | `https://yourdomain.com` (your Vercel domain)                |
 | `NODE_ENV`                 | `production`                                                 |
 | `TRUST_PROXY_HOPS`         | Reverse proxies in front of the API: `1` behind Coolify/Traefik or a single Nginx (default `1`); `0` if clients connect directly. Too high lets clients spoof their IP (rate limits, logs) |
-| `MEDIA_CACHE_DIR`          | Optional: a private persistent volume for the Drive media cache (default `<os tmpdir>/openloom-media-cache`) |
+| `MEDIA_CACHE_DIR`          | Optional: a private persistent volume for the Drive media cache (default `<os tmpdir>/screendock-media-cache`) |
 | `MEDIA_CACHE_MAX_MB`       | Optional: cache size limit, at least `64` (default `2048`)   |
 | `JWT_SECRET`               | A secure random string (min 32 chars)                        |
 | `GOOGLE_TOKEN_KEY`         | `openssl rand -base64 32` — encrypts stored Google tokens; see [Google Token Encryption](#google-token-encryption) |
@@ -123,17 +123,17 @@ sudo -u postgres psql
 
 ```sql
 -- Create production user and database
-CREATE USER openloom WITH PASSWORD 'YOUR_SECURE_PASSWORD';
-CREATE DATABASE openloom OWNER openloom;
+CREATE USER screendock WITH PASSWORD 'YOUR_SECURE_PASSWORD';
+CREATE DATABASE screendock OWNER screendock;
 
 -- Grant privileges
-GRANT ALL PRIVILEGES ON DATABASE openloom TO openloom;
+GRANT ALL PRIVILEGES ON DATABASE screendock TO screendock;
 \q
 ```
 
 Verify connection:
 ```bash
-psql -U openloom -d openloom -h localhost
+psql -U screendock -d screendock -h localhost
 # Enter password when prompted, then type \q to exit
 ```
 
@@ -153,8 +153,8 @@ redis-cli ping
 
 ```bash
 cd /home/ubuntu
-git clone YOUR_REPO_URL openloom-app
-cd openloom-app
+git clone YOUR_REPO_URL screendock-app
+cd screendock-app
 
 # Install dependencies (each project is standalone)
 cd server && npm install && cd ..
@@ -171,7 +171,7 @@ Paste the following (replace placeholder values):
 
 ```env
 # Database
-DATABASE_URL=postgresql://openloom:YOUR_SECURE_PASSWORD@localhost:5432/openloom
+DATABASE_URL=postgresql://screendock:YOUR_SECURE_PASSWORD@localhost:5432/screendock
 REDIS_URL=redis://localhost:6379
 
 # Server
@@ -214,7 +214,7 @@ openssl rand -hex 32
 ### 1.8 Build & Migrate
 
 ```bash
-cd /home/ubuntu/openloom-app/server
+cd /home/ubuntu/screendock-app/server
 
 # Generate Prisma client
 npx prisma generate
@@ -238,10 +238,10 @@ npx prisma db seed
 ### 1.10 Start Server with PM2
 
 ```bash
-cd /home/ubuntu/openloom-app/server
+cd /home/ubuntu/screendock-app/server
 
 # Start the server
-pm2 start dist/index.js --name openloom-api --env production
+pm2 start dist/index.js --name screendock-api --env production
 
 # Auto-restart on server reboot
 pm2 startup
@@ -252,14 +252,14 @@ pm2 save
 
 # Verify it's running
 pm2 status
-pm2 logs openloom-api --lines 20
+pm2 logs screendock-api --lines 20
 ```
 
 **Useful PM2 commands:**
 ```bash
-pm2 restart openloom-api     # Restart
-pm2 stop openloom-api        # Stop
-pm2 logs openloom-api        # View logs
+pm2 restart screendock-api     # Restart
+pm2 stop screendock-api        # Stop
+pm2 logs screendock-api        # View logs
 pm2 monit                      # Monitor resources
 ```
 
@@ -267,7 +267,7 @@ pm2 monit                      # Monitor resources
 
 Create the Nginx config:
 ```bash
-sudo nano /etc/nginx/sites-available/openloom-api
+sudo nano /etc/nginx/sites-available/screendock-api
 ```
 
 Paste:
@@ -304,7 +304,7 @@ server {
 Enable the site:
 ```bash
 # Enable the config
-sudo ln -s /etc/nginx/sites-available/openloom-api /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/screendock-api /etc/nginx/sites-enabled/
 
 # Remove default site (optional)
 sudo rm /etc/nginx/sites-enabled/default
@@ -505,14 +505,14 @@ User uploads video
 
 ### Backend (EC2)
 ```bash
-cd /home/ubuntu/openloom-app
+cd /home/ubuntu/screendock-app
 git pull origin main
 cd server
 npm install
 npx prisma generate
 npx prisma migrate deploy   # if there are new migrations
 npm run build
-pm2 restart openloom-api
+pm2 restart screendock-api
 ```
 
 ### Frontend (Vercel)
@@ -524,14 +524,14 @@ Just push to `main` — Vercel auto-deploys.
 
 ### Backend won't start
 ```bash
-pm2 logs openloom-api --lines 50   # Check logs
-pm2 restart openloom-api           # Restart
+pm2 logs screendock-api --lines 50   # Check logs
+pm2 restart screendock-api           # Restart
 ```
 
 ### Database connection failed
 ```bash
 sudo systemctl status postgresql     # Check PostgreSQL is running
-psql -U openloom -h localhost -d openloom  # Test connection
+psql -U screendock -h localhost -d screendock  # Test connection
 ```
 
 ### Redis not available

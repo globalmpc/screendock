@@ -119,7 +119,7 @@ export function assertCompanyGoogleProfile(profile: GoogleProfile): void {
 }
 
 // Throws DriveAccountMismatchError unless the Google account's email is the
-// user's own Open Loom email (a missing user counts as a mismatch), and
+// user's own ScreenDock email (a missing user counts as a mismatch), and
 // AccountDisabledError for a disabled user (DEP-8)
 export async function assertDriveAccountMatchesUser(
   userId: string,

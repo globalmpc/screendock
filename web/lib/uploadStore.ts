@@ -31,7 +31,7 @@ interface UploadStore {
 
 async function resolveUseDrive(): Promise<boolean> {
   const storagePreference =
-    localStorage.getItem("openloom_storage_preference") || "drive";
+    localStorage.getItem("screendock_storage_preference") || "drive";
   const status = await checkDriveStatus();
 
   // A Drive-only server: Drive is the one place a recording can go, whatever

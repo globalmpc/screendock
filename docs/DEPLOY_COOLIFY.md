@@ -1,4 +1,4 @@
-# Deploying Open Loom on Coolify
+# Deploying ScreenDock on Coolify
 
 Target: https://coolify.example.com (Coolify v4). The repo deploys as two apps
 (server + web) plus two managed databases — all inside one Coolify project.
@@ -23,7 +23,7 @@ paste it in GitHub → repo → Settings → Deploy Keys → Add (read-only).
 
 ## 2. Create the project + databases
 
-1. **Projects → + Add** → name it `openloom`
+1. **Projects → + Add** → name it `screendock`
 2. Inside the project: **+ New → Database → PostgreSQL 16** → deploy
 3. **+ New → Database → Redis 7** → deploy
 4. Copy both **internal connection URLs** (Coolify shows them; the internal

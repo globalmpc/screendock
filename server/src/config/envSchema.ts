@@ -86,7 +86,7 @@ export const envSchema = z
     // Google Drive
     GOOGLE_DRIVE_FOLDER_NAME: z.string().optional(),
 
-    // Local disk cache for Drive media; empty → <os tmpdir>/openloom-media-cache
+    // Local disk cache for Drive media; empty → <os tmpdir>/screendock-media-cache
     MEDIA_CACHE_DIR: z.preprocess(
       (v) => (typeof v === "string" && v.trim() ? v : undefined),
       z.string().optional()

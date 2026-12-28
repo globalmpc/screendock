@@ -892,7 +892,7 @@ test("P10: Drive upload response has no Drive file id, Drive link or drive.googl
     },
   }));
 
-  const boundary = "----openloomtest";
+  const boundary = "----screendocktest";
   const body = Buffer.concat([
     Buffer.from(
       `--${boundary}\r\n` +

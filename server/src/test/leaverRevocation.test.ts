@@ -82,7 +82,7 @@ after(() => app.close());
 
 const PASSWORD = "correct horse battery staple";
 const PASSWORD_HASH = bcrypt.hashSync(PASSWORD, 4);
-const REDIRECT = "openloom://record-auth";
+const REDIRECT = "screendock://record-auth";
 const VERIFIER = "v".repeat(40) + "-._~" + "0123456789";
 const CHALLENGE = createHash("sha256").update(VERIFIER).digest("base64url");
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
@@ -312,7 +312,7 @@ function refresh(refreshToken: string) {
   return app.inject({
     method: "POST",
     url: "/api/desktop/token",
-    payload: { grant_type: "refresh_token", refresh_token: refreshToken, client_id: "openloom-desktop" },
+    payload: { grant_type: "refresh_token", refresh_token: refreshToken, client_id: "screendock-desktop" },
   });
 }
 
@@ -528,7 +528,7 @@ test("DEP-8 desktop: authorization-code grant of a disabled user → 403 ACCOUNT
       code,
       code_verifier: VERIFIER,
       redirect_uri: REDIRECT,
-      client_id: "openloom-desktop",
+      client_id: "screendock-desktop",
     },
   });
   assertDisabled(res);
@@ -701,7 +701,7 @@ test("DEP-8 Open Code: family revoked after mint → OPEN_CODE_INVALID, code bur
   const revoked = await app.inject({
     method: "POST",
     url: "/api/desktop/revoke",
-    payload: { token: refreshToken, client_id: "openloom-desktop" },
+    payload: { token: refreshToken, client_id: "screendock-desktop" },
   });
   assert.equal(revoked.statusCode, 200);
   assertError(await exchangeCode(code), 400, "OPEN_CODE_INVALID");
@@ -965,7 +965,7 @@ test("DEP-8 Open Code order: company check first, then disabled and family check
   await app.inject({
     method: "POST",
     url: "/api/desktop/revoke",
-    payload: { token: refreshToken, client_id: "openloom-desktop" },
+    payload: { token: refreshToken, client_id: "screendock-desktop" },
   });
   employee().disabledAt = new Date();
   employee().email = "employee@gmail.com";

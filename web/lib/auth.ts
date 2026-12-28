@@ -11,7 +11,7 @@ import {
 import React from "react";
 import { authApi, type User } from "./api";
 
-const TOKEN_KEY = "openloom_token";
+const TOKEN_KEY = "screendock_token";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;

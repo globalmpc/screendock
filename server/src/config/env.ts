@@ -49,7 +49,7 @@ function loadEnv(): EnvConfig {
       ...process.env,
       DATABASE_URL:
         process.env.DATABASE_URL ||
-        "postgresql://postgres:postgres@localhost:5432/openloom",
+        "postgresql://postgres:postgres@localhost:5432/screendock",
       // Never a fixed value: a secret printed in public source code would
       // let anyone forge a session. A random one per start means dev
       // sessions end when the server restarts; set JWT_SECRET to keep them.

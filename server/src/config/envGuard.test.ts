@@ -12,7 +12,7 @@ const valid = {
   SERVER_URL: "https://api.staging.record.example.com",
   CLIENT_URL: "https://staging.record.example.com",
   GOOGLE_REDIRECT_URI: "https://api.staging.record.example.com/api/auth/google/callback",
-  GOOGLE_DRIVE_FOLDER_NAME: "Open Loom (stag)",
+  GOOGLE_DRIVE_FOLDER_NAME: "ScreenDock (stag)",
   PRODUCTION_HOSTS: "api.record.example.com, Record.Example.com.",
 };
 
@@ -56,12 +56,12 @@ test("unparseable URL: names the var", () => {
   assert.ok(errors[0]?.startsWith("SERVER_URL"));
 });
 
-test("shared Drive folder: unset or Open Loom is rejected", () => {
+test("shared Drive folder: unset or ScreenDock is rejected", () => {
   const { GOOGLE_DRIVE_FOLDER_NAME: _f, ...unset } = valid;
   for (const vars of [
     unset,
-    { ...valid, GOOGLE_DRIVE_FOLDER_NAME: "Open Loom" },
-    { ...valid, GOOGLE_DRIVE_FOLDER_NAME: "  open loom " },
+    { ...valid, GOOGLE_DRIVE_FOLDER_NAME: "ScreenDock" },
+    { ...valid, GOOGLE_DRIVE_FOLDER_NAME: "  screendock " },
   ]) {
     const errors = checkNonProductionEnv(vars);
     assert.equal(errors.length, 1);
@@ -70,9 +70,9 @@ test("shared Drive folder: unset or Open Loom is rejected", () => {
 });
 
 test("driveFolderName: default and custom", () => {
-  assert.equal(driveFolderName({}), "Open Loom");
-  assert.equal(driveFolderName({ GOOGLE_DRIVE_FOLDER_NAME: "  " }), "Open Loom");
-  assert.equal(driveFolderName({ GOOGLE_DRIVE_FOLDER_NAME: " Open Loom (stag) " }), "Open Loom (stag)");
+  assert.equal(driveFolderName({}), "ScreenDock");
+  assert.equal(driveFolderName({ GOOGLE_DRIVE_FOLDER_NAME: "  " }), "ScreenDock");
+  assert.equal(driveFolderName({ GOOGLE_DRIVE_FOLDER_NAME: " ScreenDock (stag) " }), "ScreenDock (stag)");
 });
 
 test("escapeDriveQuery: escapes backslash then quote", () => {

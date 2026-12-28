@@ -30,7 +30,7 @@ export function ShareAccessGate({ reason }: ShareAccessGateProps) {
           href="/"
           className="flex h-10 w-full items-center justify-center rounded-xl border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition-colors"
         >
-          Go to Open Loom
+          Go to ScreenDock
         </Link>
       </div>
     </div>

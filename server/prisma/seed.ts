@@ -5,7 +5,7 @@ import { randomBytes } from 'crypto';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('--- Open Loom Seed ---\n');
+  console.log('--- ScreenDock Seed ---\n');
 
   // Everything below can be set from env; nothing company-specific is built in
   const workspaceName = process.env.SEED_WORKSPACE_NAME?.trim() || 'My Workspace';

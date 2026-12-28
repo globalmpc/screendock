@@ -3,10 +3,10 @@ import { env } from "../../config/env.js";
 
 // Desktop sign-in rules (contract v1 §3). Pure so every rule is unit-tested.
 
-// The desktop app that may sign in. Defaults fit the bundled Open Loom desktop
+// The desktop app that may sign in. Defaults fit the bundled ScreenDock desktop
 // app; set DESKTOP_CLIENT_ID / DESKTOP_REDIRECT_URIS to register another one
-export const DEFAULT_DESKTOP_CLIENT_ID = "openloom-desktop";
-export const DEFAULT_DESKTOP_REDIRECT_URIS = "openloom://record-auth";
+export const DEFAULT_DESKTOP_CLIENT_ID = "screendock-desktop";
+export const DEFAULT_DESKTOP_REDIRECT_URIS = "screendock://record-auth";
 
 export const DESKTOP_CLIENT_ID =
   process.env.DESKTOP_CLIENT_ID?.trim() || DEFAULT_DESKTOP_CLIENT_ID;

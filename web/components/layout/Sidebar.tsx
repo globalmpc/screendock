@@ -75,7 +75,7 @@ export function Sidebar() {
             </div>
             {!collapsed && (
               <span className="text-lg font-bold tracking-tight text-white">
-                Open<span className="text-violet-300">Loom</span>
+                Screen<span className="text-violet-300">Dock</span>
               </span>
             )}
           </Link>

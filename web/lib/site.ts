@@ -5,4 +5,4 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 // Product name shown in metadata, footer and structured data
-export const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Open Loom";
+export const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "ScreenDock";

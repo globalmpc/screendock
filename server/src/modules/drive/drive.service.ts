@@ -4,7 +4,7 @@ import type { Video } from "@prisma/client";
 import { prisma } from "../../lib/prisma.js";
 import {
   uploadToDrive,
-  getOrCreateOpenLoomFolder,
+  getOrCreateScreenDockFolder,
   shareWithCompanyOrWarn,
   refreshTokensIfNeeded,
 } from "../../services/driveService.js";
@@ -243,7 +243,7 @@ export async function getDriveCredentials(
 }
 
 const defaultDriveUploadDeps = {
-  getFolder: getOrCreateOpenLoomFolder,
+  getFolder: getOrCreateScreenDockFolder,
   upload: uploadToDrive,
   share: shareWithCompanyOrWarn,
 };

@@ -99,7 +99,7 @@ beforeEach(() => {
 const owner = () => bearer(signToken(app, { id: OWNER }));
 
 function sendImage(url: string) {
-  const boundary = "----openloomtest";
+  const boundary = "----screendocktest";
   const body = Buffer.concat([
     Buffer.from(
       `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="thumb.jpg"\r\n` +

@@ -33,7 +33,7 @@ import {
 } from "./desktopUpload.js";
 import {
   deleteFromDrive,
-  getOrCreateOpenLoomFolder,
+  getOrCreateScreenDockFolder,
   refreshTokensOrThrow,
   shareWithCompanyOrWarn,
   uploadToDrive,
@@ -484,7 +484,7 @@ export const driveStore: DesktopDriveStore = {
   },
 
   async upload(credentials, userId, stream, fileName, signal) {
-    const folderId = await getOrCreateOpenLoomFolder(
+    const folderId = await getOrCreateScreenDockFolder(
       credentials.accessToken,
       credentials.refreshToken,
       credentials.driveFolderId

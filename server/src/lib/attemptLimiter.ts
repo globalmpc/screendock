@@ -1,5 +1,5 @@
 // Counts failed password attempts (sign-in, password change, share-page
-// passwords) so they cannot be guessed at speed. In memory: Open Loom runs
+// passwords) so they cannot be guessed at speed. In memory: ScreenDock runs
 // one API process; a restart clears the counts, which only helps a guesser
 // once per restart.
 import type { FastifyReply } from "fastify";

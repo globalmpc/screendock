@@ -28,13 +28,13 @@ export function LoginForm() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600">
               <Video className="h-5 w-5 text-white" />
             </div>
-            <span className="text-xl font-bold tracking-tight">Open Loom</span>
+            <span className="text-xl font-bold tracking-tight">ScreenDock</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-center lg:text-left">
             Welcome back
           </h2>
           <p className="mt-1.5 text-sm text-muted-foreground text-center lg:text-left">
-            Sign in to your Open Loom account
+            Sign in to your ScreenDock account
           </p>
         </div>
 

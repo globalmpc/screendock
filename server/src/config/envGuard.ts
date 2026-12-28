@@ -12,7 +12,7 @@ export function parseProductionHosts(raw: string | undefined): string[] {
     .filter(Boolean);
 }
 
-const DEFAULT_DRIVE_FOLDER = "Open Loom";
+const DEFAULT_DRIVE_FOLDER = "ScreenDock";
 
 /** True when APP_ENV selects staging (tolerates case and stray whitespace). */
 export function isStaging(appEnv: string | undefined): boolean {

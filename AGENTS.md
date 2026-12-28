@@ -1,10 +1,10 @@
 # Instructions for AI coding assistants
 
-You are helping someone with Open Loom, a self-hosted screen and webcam recorder. This file tells you how to
+You are helping someone with ScreenDock, a self-hosted screen and webcam recorder. This file tells you how to
 install it for them, and how to work on its code. The full human guide is
 [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md); read it when a step here is not enough.
 
-## Installing Open Loom for someone
+## Installing ScreenDock for someone
 
 ### 1. Ask first
 
@@ -44,7 +44,7 @@ Run these from the repository root.
 
    ```bash
    docker compose up -d --build
-   docker compose logs -f server      # ready at "Open Loom server running"
+   docker compose logs -f server      # ready at "ScreenDock server running"
    curl -s http://localhost:4000/api/health
    ```
 

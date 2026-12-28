@@ -5,7 +5,7 @@
 
 export const COMPANY_ACCOUNT_REQUIRED = "COMPANY_ACCOUNT_REQUIRED";
 export const COMPANY_ACCOUNT_MESSAGE =
-  "Open Loom is only available to company accounts. Please sign in with your company Google account.";
+  "ScreenDock is only available to company accounts. Please sign in with your company Google account.";
 
 export class CompanyAccountError extends Error {
   readonly code = COMPANY_ACCOUNT_REQUIRED;
@@ -17,7 +17,7 @@ export class CompanyAccountError extends Error {
 }
 
 // Drive-connect (NFR-2): Drive tokens are saved only when the Google account
-// is the user's own Open Loom email
+// is the user's own ScreenDock email
 export const DRIVE_ACCOUNT_MISMATCH = "DRIVE_ACCOUNT_MISMATCH";
 export const DRIVE_ACCOUNT_MISMATCH_MESSAGE =
   "Connect the Google account you sign in with.";

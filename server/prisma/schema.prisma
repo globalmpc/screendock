@@ -37,7 +37,7 @@ model User {
   desktopRefreshTokens DesktopRefreshToken[]
   googleAccessToken  String?
   googleRefreshToken String?
-  googleDriveFolder  String?   // Drive folder ID for Open Loom videos
+  googleDriveFolder  String?   // Drive folder ID for ScreenDock videos
   // Leaver revocation (DEP-8): set by `npm run user:disable`; every
   // auth path refuses the user while it is set
   disabledAt  DateTime?

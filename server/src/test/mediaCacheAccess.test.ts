@@ -41,7 +41,7 @@ const app = await buildApp(driveRoutes, sharingRoutes);
 after(() => app.close());
 
 const CACHED_BYTES = "cached-video-bytes";
-const srcDir = mkdtempSync(join(tmpdir(), "openloom-test-src-"));
+const srcDir = mkdtempSync(join(tmpdir(), "screendock-test-src-"));
 after(() => rmSync(srcDir, { recursive: true, force: true }));
 
 async function seedCache(fileId: string, bytes = CACHED_BYTES, type = "video/mp4") {
